@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>A pathway to the journey ahead is opening</title>
+<style>
+  :root { color-scheme: dark; --gold:#e8c98a; --muted:#aab1c7; }
+  * { box-sizing:border-box }
+  html,body { margin:0; min-height:100%; }
+  body {
+    min-height:100vh; overflow:hidden; color:#fff;
+    font-family: Georgia, "Times New Roman", serif;
+    background: #080b18;
+  }
+  .scene {
+    min-height:100vh; position:relative; display:grid; place-items:center;
+    padding:32px 20px; isolation:isolate; overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 80%, rgba(46,65,115,.35), transparent 48%),
+      linear-gradient(180deg,#070a16 0%,#11172a 55%,#080b18 100%);
+  }
+  .stars,.stars:before,.stars:after {
+    position:absolute; inset:-50%; content:""; pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 12% 20%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 70% 15%,#d9e4ff 98%,transparent),
+      radial-gradient(2px 2px at 38% 58%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 82% 72%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 55% 35%,#c7d8ff 98%,transparent),
+      radial-gradient(1px 1px at 23% 83%,#fff 98%,transparent);
+    background-size:420px 360px; opacity:.65; animation: drift 90s linear infinite;
+  }
+  .stars:before { transform:translate(170px,110px); opacity:.45; animation-duration:130s; }
+  .stars:after { transform:translate(-100px,210px); opacity:.3; animation-duration:170s; }
+  @keyframes drift { to { transform:translate3d(100px,160px,0); } }
+  .horizon {
+    position:absolute; left:50%; bottom:-20%; transform:translateX(-50%);
+    width:min(1100px,130vw); height:55vh; border-radius:50%;
+    background:radial-gradient(ellipse,rgba(80,105,164,.23),rgba(22,31,57,.08) 42%,transparent 70%);
+    filter:blur(12px); animation:pulse 7s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity:.55; transform:translateX(-50%) scale(1.08); } }
+  .pathway {
+    position:absolute; bottom:-8%; left:50%; transform:translateX(-50%);
+    width:min(760px,100vw); height:52vh; opacity:.75; pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(226,196,139,.10));
+    clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);
+    border-top:1px solid rgba(232,201,138,.35);
+  }
+  .pathway:after {
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(232,201,138,.22) 35px 36px);
+    mask-image:linear-gradient(180deg,transparent,#000 35%,transparent);
+    animation:road 5s linear infinite;
+  }
+  @keyframes road { to { background-position:0 140px; } }
+  .content {
+    position:relative; z-index:2; width:min(850px,100%); text-align:center;
+    animation:arrive 1.6s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes arrive { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+  .eyebrow {
+    color:var(--gold); letter-spacing:.34em; text-transform:uppercase;
+    font: 11px/1.5 Arial,sans-serif; margin-bottom:26px;
+  }
+  h1 {
+    font-weight:400; font-size:clamp(35px,6.3vw,76px); line-height:1.12;
+    letter-spacing:-.025em; margin:0 auto 20px; max-width:790px;
+    text-wrap:balance; text-shadow:0 4px 35px rgba(0,0,0,.5);
+  }
+  .subtitle {
+    color:#c3c9d8; font:13px/1.8 Arial,sans-serif; letter-spacing:.12em;
+    text-transform:uppercase; margin:0 0 44px;
+  }
+  .timer {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(8px,2.2vw,24px); max-width:680px; margin:0 auto;
+  }
+  .unit {
+    padding:20px 8px 17px; border-top:1px solid rgba(232,201,138,.48);
+    border-bottom:1px solid rgba(232,201,138,.22);
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    backdrop-filter:blur(5px);
+  }
+  .number { display:block; font-size:clamp(36px,7vw,64px); font-weight:400; font-variant-numeric:tabular-nums; color:#fff; }
+  .label { display:block; margin-top:7px; color:var(--gold); font:10px Arial,sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+  .date { margin-top:34px; color:#d6d9e3; font:12px Arial,sans-serif; letter-spacing:.16em; }
+  .glow {
+    width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;
+    margin:0 10px 2px; box-shadow:0 0 18px 5px rgba(232,201,138,.5);
+    animation:twinkle 2.2s ease-in-out infinite;
+  }
+  @keyframes twinkle { 50% { opacity:.35; box-shadow:0 0 7px 2px rgba(232,201,138,.25); } }
+  .footer { margin-top:42px; color:#77819b; font:10px Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; }
+  @media(max-width:480px) {
+    .subtitle { margin-bottom:32px; font-size:10px; }
+    .unit { padding:15px 3px 13px; }
+    .label { font-size:8px; letter-spacing:.12em; }
+    .date { font-size:10px; line-height:1.8; }
+  }
+  @media(prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none!important; scroll-behavior:auto!important; } }
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="stars"></div><div class="horizon"></div><div class="pathway"></div>
+  <section class="content" aria-live="off">
+    <div class="eyebrow"><span class="glow"></span> A new chapter awaits <span class="glow"></span></div>
+    <h1>A pathway to the journey ahead is opening</h1>
+    <p class="subtitle">Every second brings the horizon closer</p>
+    <div class="timer" role="timer" aria-label="Countdown to 9 December 2026">
+      <div class="unit"><span class="number" id="days">000</span><span class="label">Days</span></div>
+      <div class="unit"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+      <div class="unit"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+      <div class="unit"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+    </div>
+    <div class="date">09 DECEMBER 2026 <span class="glow"></span> 12:00 AM IST</div>
+    <div class="footer" id="message">The journey begins when the countdown ends</div>
+  </section>
+</main>
+<script>
+  // Target time: midnight at the start of 9 December 2026, India Standard Time.
+  const target = new Date("2026-12-09T00:00:00+05:30").getTime();
+  const el = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,"0");
+  function update() {
+    let remaining = Math.max(0, target - Date.now());
+    const days = Math.floor(remaining / 86400000); remaining %= 86400000;
+    const hours = Math.floor(remaining / 3600000); remaining %= 3600000;
+    const minutes = Math.floor(remaining / 60000); remaining %= 60000;
+    const seconds = Math.floor(remaining / 1000);
+    el("days").textContent = String(days).padStart(3,"0");
+    el("hours").textContent = pad(hours);
+    el("minutes").textContent = pad(minutes);
+    el("seconds").textContent = pad(seconds);
+    if (target <= Date.now()) el("message").textContent = "The journey begins now.";
+  }
+  update(); setInterval(update,1000);
+</script>
+</body>
+</html>
